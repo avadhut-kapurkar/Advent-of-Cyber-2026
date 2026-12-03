@@ -2,12 +2,12 @@
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
 **Challenge activity:** Password Security / The Spare Key  
-**Status:** 🟡 In progress  
+**Status:** ✅ Completed  
 **Environment used:** Browser-based interactive challenge
 
 ## Challenge overview
 
-This challenge demonstrates how weak and reused passwords can expose multiple accounts, how multi-factor authentication adds another layer of protection, and how a password manager can help create and store unique passwords.
+This challenge demonstrated how weak and reused passwords can expose multiple accounts, how multi-factor authentication adds another layer of protection, and how a password manager can help create and store unique passwords.
 
 ## What I learned
 
@@ -52,8 +52,8 @@ I created the simulated vault for Elf Sam and used its password generator to rep
 2. Observed a credential-stuffing simulation using a password exposed in a mock breach.
 3. Saw how MFA blocked access when the second factor was unavailable to the attacker.
 4. Created a password-manager vault in the simulation.
-5. Generated unique replacement passwords for the accounts marked as reusing the same password.
-6. Started the follow-up login test. The final post-change result has not yet been confirmed, so this write-up remains **in progress**.
+5. Generated unique replacement passwords for the reused accounts.
+6. Completed the challenge and obtained the final flag.
 
 ## Key takeaways
 
@@ -66,12 +66,16 @@ I created the simulated vault for Elf Sam and used its password generator to rep
 
 ## Evidence
 
-Screenshots from the challenge will be added here as image files in this folder.
+Challenge screenshots are stored in the `Screenshots/` folder.
 
 ## Completion
 
-**Status:** 🟡 In progress  
-**Flag:** Not recorded — the challenge completion flag has not yet been shown/verified.
+**Status:** ✅ Completed  
+**Flag:**
+
+```text
+THM{MFA_St0ps_Br34ch3s}
+```
 
 ---
 
