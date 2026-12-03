@@ -1,81 +1,50 @@
 # Day 02 — Building a Strong Password
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Challenge activity:** Password Security / The Spare Key  
-**Status:** ✅ Completed  
-**Environment used:** Browser-based interactive challenge
+**Environment used:** Browser-based interactive challenge  
+**Objective:** Understand common and targeted password attacks, observe credential stuffing, see how MFA protects accounts, and use a password manager to replace reused passwords.
 
-## Challenge overview
+## Investigation workflow
 
-This challenge demonstrated how weak and reused passwords can expose multiple accounts, how multi-factor authentication adds another layer of protection, and how a password manager can help create and store unique passwords.
+1. **Explored common password guessing** to understand how attackers use common passwords, dictionary words, names, teams, pets, years, and predictable substitutions.
+2. **Tried targeted password guessing** using clues from Elf Maya's public posts, such as personal interests and other profile details.
+3. **Observed a simulated credential-stuffing attack** using credentials exposed in a mock breach.
+4. **Tested the same leaked credentials across multiple services** and observed that password reuse allowed access to some accounts.
+5. **Checked the CloudDrive account** and saw that MFA required a second verification code sent to the account owner's phone.
+6. **Created the simulated password-manager vault** and generated unique replacement passwords for the accounts that reused credentials.
+7. **Completed the challenge** after applying the password-security lessons.
 
-## What I learned
+## Key findings
 
-### 1. Common password-guessing techniques
+| Technique / control | What it means |
+|---|---|
+| Common password guessing | Attackers try widely used passwords and dictionary words. |
+| Targeted password guessing | Public information can provide clues for guesses based on a specific person. |
+| Credential stuffing | Attackers try username/password pairs exposed in one breach on other services. |
+| Password reuse | Reusing one password can allow a breach on one service to affect other accounts. |
+| Multi-Factor Authentication (MFA) | A second verification factor can stop access even when the password is known. |
+| Password manager | Helps generate and store a unique password for each account. |
 
-- Attackers may try common passwords and dictionary words first.
-- They may combine names, pets, teams, places, or other public information with dates and numbers.
-- Predictable character substitutions (for example, replacing letters with similar-looking symbols) do not make a weak password reliably strong.
-- Long, unpredictable passwords made from unrelated words are harder to guess.
+The simulated breach credentials worked on some services where the password had been reused. Other services already had different passwords. CloudDrive also required a second verification code, demonstrating how MFA can prevent access with only a stolen password.
 
-### 2. Targeted password guessing and public information
+## Security concepts learned
 
-The challenge showed how details shared in public posts—such as a pet's name, age, interests, or location—can become clues for targeted password guesses.
-
-**Lesson:** Avoid using personal details that other people can discover when creating passwords.
-
-### 3. Password reuse and credential stuffing
-
-The simulated breach exposed one email/password pair. The same leaked credentials were then tried on other services. This is called **credential stuffing**.
-
-- Reusing a password can let one website breach affect other accounts.
-- A different password may stop the same leaked credential from working, but relying on accidental differences is not a complete security strategy.
-- Email accounts are especially important because access to an inbox may help an attacker use password-reset links for other services.
-
-### 4. Multi-Factor Authentication (MFA)
-
-CloudDrive accepted the correct password but required a second verification code sent to the account owner's phone.
-
-**Lesson:** MFA adds another verification step, so a stolen password alone may not be enough to access an account.
-
-### 5. Password managers
-
-I created the simulated vault for Elf Sam and used its password generator to replace the reused passwords for MailBox, Snapgram, and PizzaGo. NorthBank and ShopMart were already using different passwords.
-
-- A password manager can generate and store a different strong password for every service.
-- A master password unlocks the vault.
-- The generated password must be set as the account's actual password, not merely generated and left unused.
-
-## Hands-on workflow
-
-1. Reviewed how common, predictable, and personally targeted password guesses work.
-2. Observed a credential-stuffing simulation using a password exposed in a mock breach.
-3. Saw how MFA blocked access when the second factor was unavailable to the attacker.
-4. Created a password-manager vault in the simulation.
-5. Generated unique replacement passwords for the reused accounts.
-6. Completed the challenge and obtained the final flag.
-
-## Key takeaways
-
-- Use a unique password for every account.
-- Prefer long, random passwords or unrelated-word passphrases.
-- Do not base passwords on personal information shared publicly.
-- Enable MFA wherever it is available.
-- Use a password manager to generate and store unique credentials.
-- Protect the password manager's master password.
+- Common, dictionary-based, and targeted password guessing
+- Why personal information shared publicly should not be used in passwords
+- Credential stuffing and the risks of password reuse
+- Why email accounts are high-value targets for attackers
+- Multi-Factor Authentication (MFA) as an additional account-protection layer
+- Generating and storing unique passwords with a password manager
+- Protecting the password manager's master password
 
 ## Evidence
 
-Challenge screenshots are stored in the `Screenshots/` folder.
+![Day 2 — Building a Strong Password challenge evidence](../DAY%202Key%20Under%20the%20Mat.png)
 
 ## Completion
 
-**Status:** ✅ Completed  
-**Flag:**
-
-```text
-THM{MFA_St0ps_Br34ch3s}
-```
+**Status:** ✅ Room completed  
+**Result:** Completed the password-security challenge and its final activity.
 
 ---
 
