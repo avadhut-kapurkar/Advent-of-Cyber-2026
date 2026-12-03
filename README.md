@@ -9,7 +9,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day | Challenge | Status | Main topics |
 |---|---|---|---|
 | Day 01 | Elf Impersonator | ✅ Completed | Windows Event Logs, account investigation, logon types, phishing awareness |
-| Day 02 | Building a Strong Password | 🟡 In progress | Password guessing, credential stuffing, MFA, password managers |
+| Day 02 | Building a Strong Password | ✅ Completed | Password guessing, credential stuffing, MFA, password managers |
 
 ---
 
@@ -72,36 +72,41 @@ THM{b3tt1_d4ngs_l0ck3d_0ut}
 
 ## Day 02 — Building a Strong Password
 
-**Status:** 🟡 In progress  
+**Status:** ✅ Completed  
 **Challenge activity:** Password Security / The Spare Key
 
-This day explores password-guessing techniques, targeted guesses based on public information, password reuse, credential stuffing, multi-factor authentication (MFA), and password managers.
+This day explored password-guessing techniques, targeted guesses based on public information, password reuse, credential stuffing, multi-factor authentication (MFA), and password managers.
 
-### Key lessons so far
+### Key lessons
 
 - Common passwords, dictionary words, predictable substitutions, and personal details can make passwords easier to guess.
-- **Credential stuffing** is the practice of trying leaked username/password pairs on other services.
+- **Credential stuffing** means trying leaked username/password pairs on other services.
 - Reusing passwords can let one breach expose multiple accounts.
 - Email accounts are especially sensitive because inbox access can help attackers reset other passwords.
 - **MFA** adds a second verification factor, such as a code sent to the account owner's phone.
 - A **password manager** can generate and store a different strong password for every account, protected by one master password.
 
-### Hands-on progress
+### Hands-on workflow
 
 1. Explored common password attacks and targeted guessing using public profile clues.
 2. Observed a simulated credential-stuffing attack using a leaked password.
 3. Saw the MFA check prevent access when the attacker did not have the account owner's verification code.
 4. Created the simulated password-manager vault.
 5. Generated new unique passwords for the reused MailBox, Snapgram, and PizzaGo accounts. NorthBank and ShopMart were already using different passwords.
-6. Began the follow-up login test. The final post-change result and room completion have not yet been confirmed.
+6. Completed the follow-up activity and obtained the room flag.
 
 **Important:** No generated passwords or master password are published in this repository.
 
 [Open the detailed Day 02 notes](Day-02/README.md)
 
+### Completion
+
+**Status:** ✅ Completed  
+**Flag:** `THM{MFA_St0ps_Br34ch3s}`
+
 ### Evidence
 
-Screenshots will be added to the `Day-02/Screenshots/` folder after they are uploaded to the repository.
+Screenshots from the challenge are stored in the `Day-02/Screenshots/` folder.
 
 ---
 
