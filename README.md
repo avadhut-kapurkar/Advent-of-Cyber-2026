@@ -6,6 +6,18 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 
 ## Progress
 
+## Flag tracker
+
+The following flags have been confirmed during my hands-on Advent of Cyber 2026 progress. A flag is listed only when I have explicitly obtained it.
+
+| Day / challenge | Flag | Progress |
+|---|---|---|
+| Day 01 — Elf Impersonator | `THM{b3tt1_d4ngs_l0ck3d_0ut}` | ✅ Completed |
+| Day 02 — Building a Strong Password | `THM{MFA_St0ps_Br34ch3s}` | ✅ Completed |
+| The Stalker's Notebook | `THM{Y0ur_P0st5_4r3_Clu35}` | 🟡 Flag obtained; challenge progress was 1/3 when reported |
+
+---
+
 | Day | Challenge | Status | Main topics |
 |---|---|---|---|
 | Day 01 | Elf Impersonator | ✅ Completed | Windows Event Logs, account investigation, logon types, phishing awareness |
