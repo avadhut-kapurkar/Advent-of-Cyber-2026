@@ -12,6 +12,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 |---|---|---|---|
 | Day 01 | Elf Impersonator | ✅ Completed | Windows Event Logs, account investigation, logon types, phishing awareness |
 | Day 02 | Building a Strong Password | ✅ Completed | Password guessing, credential stuffing, MFA, password managers |
+| Day 03 | Gone Phishing | ✅ Completed | Phishing detection, email analysis, social engineering, sender and link verification |
 
 ---
 
@@ -112,12 +113,82 @@ Screenshots from the challenge are stored in the `Day-02/Screenshots/` folder.
 
 ---
 
+## Day 03 — Gone Phishing
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Environment used:** Browser-based phishing awareness and email-analysis simulation  
+**Objective:** Identify phishing emails by inspecting sender addresses, domains, links, greetings, urgency, and suspicious requests.
+
+### Challenge overview
+
+This challenge focused on recognising phishing as a form of **social engineering**. Instead of exploiting a computer directly, attackers manipulate people into clicking malicious links, revealing information, or taking unsafe actions.
+
+The challenge introduced common persuasion techniques:
+
+- **Authority:** Impersonating a trusted person or department.
+- **Tempting offer:** Using attractive rewards or benefits to influence a decision.
+- **Urgency:** Pressuring the recipient to act quickly before checking the request.
+
+### Email investigation workflow
+
+1. Reviewed the simulated inbox containing 11 emails.
+2. Checked the actual sender email address instead of trusting the display name.
+3. Compared sender domains with the organisation's expected domain and looked for lookalike spellings.
+4. Inspected the destination of links and checked whether they matched the claimed organisation.
+5. Looked for urgency, threats, generic greetings, suspicious offers, and requests for secrecy or payment.
+6. Classified each email as **Phishing** or **Legitimate** based on the available evidence.
+7. Completed the email-classification activity.
+
+### Key findings
+
+| Email / scenario | Classification | Important indicator |
+|---|---|---|
+| Unusual sign-in alert | Phishing | Unfamiliar sender and alert-link domains |
+| Business development opportunity | Phishing | Personal-style sender address and unsolicited resume request |
+| Google AI job opportunity | Phishing | Sender/link domain did not match Google |
+| Benefits enrollment notice | Legitimate | Expected internal sender and matching organisation link |
+| Suspended perks membership | Phishing | Lookalike service domain and payment lure |
+| Blocked Cloud Drive account | Phishing | Lookalike sender domain, unrelated restore link, and deletion threat |
+| Monthly company update | Legitimate | Matching internal sender and link domains |
+| CFO gift-card request | Phishing | Executive impersonation, urgency, gift cards, and secrecy |
+| Password expiry notice | Legitimate | Matching internal sender and password-update domain |
+| Cloud storage upgrade offer | Phishing | Unrelated sender/link domain and discounted-upgrade lure |
+| Fully paid December off offer | Phishing | Typosquatted sender domain, unrelated confirmation link, and unrealistic reward |
+
+### Security concepts learned
+
+- **Sender verification:** Display names can be misleading; inspect the full email address.
+- **Lookalike domains and typosquatting:** Attackers use domains with small spelling differences to imitate trusted organisations.
+- **Link inspection:** A link's visible text does not prove where it leads. Check its actual destination before opening it.
+- **Urgency and fear:** Account suspension, deletion threats, and short deadlines can pressure people into acting without checking.
+- **Generic greetings:** Phrases such as “Dear Customer” can be a warning sign, especially when combined with other suspicious indicators.
+- **Business Email Compromise (BEC):** Attackers may impersonate executives and request gift cards, payments, or confidential actions.
+- **Tempting offers:** Unexpected rewards and unrealistic benefits can be used as phishing lures.
+- **Legitimate email verification:** A familiar display name alone is not enough; sender, domain, link, and context should agree.
+
+### Important lesson
+
+Not every phishing email contains a malicious link. The CFO gift-card request demonstrated that attackers can use impersonation, urgency, and secrecy to manipulate employees even when no link is present. Also, a legitimate-looking email should still be verified when the request is unusual.
+
+### Evidence
+
+![Day 3 — Gone Phishing challenge completion evidence](DAY%203%20GONE%20PHISHING.png)
+
+### Completion
+
+**Status:** ✅ Room completed  
+**Result:** Completed the 11-email phishing classification activity and documented the phishing indicators identified during the investigation.
+
+---
+
 ## Repository structure
 
 ```text
 Advent-of-Cyber-2026/
 ├── README.md
 ├── DAY 1 WHO'S HOME.png
+├── DAY 2Key Under the Mat.png
+├── DAY 3 GONE PHISHING.png
 ├── Day-02/
 │   ├── README.md
 │   ├── Notes.md
