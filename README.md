@@ -179,6 +179,58 @@ Not every phishing email contains a malicious link. The CFO gift-card request de
 
 ---
 
+## 🎯 Advent of Cyber 2026 — Side Quests
+
+This section tracks the **Advent of Cyber 2026 event Side Quests separately** from the regular daily Advent of Cyber rooms above. Side Quests are not counted as regular AOC days.
+
+### SQ1 — The Unwinnable Game
+
+**Event:** Advent of Cyber 2026 — Side Quest 1  
+**Location in the event:** Cypher Creek — Open All Night  
+**Target:** Authorised TryHackMe lab machine  
+**Environment used:** Kali Linux  
+**Status:** ✅ Completed  
+**Progress:** **5 / 5 flags obtained**
+
+#### Challenge overview
+
+Investigated and exploited weaknesses in a simulated web application and its Linux host. The work covered client-side trust, request integrity, exposed files, command injection, local privilege escalation, and a root-level maintenance task.
+
+#### High-level workflow
+
+1. Examined the client-side game logic and identified why a client-controlled scoreboard could not be trusted.
+2. Investigated exposed application files and recovered information useful to the challenge.
+3. Inspected source comments and application behaviour to discover hidden challenge clues.
+4. Tested the recovery endpoint and identified an unsafe command-handling issue in the authorised lab.
+5. Enumerated the local environment, used the challenge-provided clues to access the operator account, and investigated its maintenance workflow.
+6. Completed the maintenance-task path and obtained the final root-level flag.
+
+#### Flags obtained
+
+| # | Milestone | Flag |
+|---|---|---|
+| 1 | Client-side scoreboard trust issue | `THM{never_trust_a_client_side_scoreboard}` |
+| 2 | Exposed stream files | `THM{the_stream_gives_up_its_files}` |
+| 3 | Hidden source-code comment clue | `THM{the_key_was_hiding_in_the_comments}` |
+| 4 | Reused recipe / key-generation clue | `THM{same_recipe_every_time}` |
+| 5 | Final Yeti / root-level objective | `THM{the_yeti_trusted_too_soon}` |
+
+#### Concepts practised
+
+- Client-side validation and why server-side validation matters
+- Inspecting JavaScript and application source files
+- HTTP requests, cookies, and API endpoints using `curl`
+- Command injection and unsafe input handling
+- Linux enumeration and account context
+- Understanding privileged maintenance scripts and privilege boundaries
+- Capturing and recording flags from an authorised CTF environment
+
+#### Evidence
+
+Completion screenshot: **SQ1 — The Unwinnable Game**. The screenshot is intended as proof of completion for this separate Side Quest.
+
+---
+
 ## Repository structure
 
 ```text
@@ -187,10 +239,11 @@ Advent-of-Cyber-2026/
 ├── DAY 1 WHO'S HOME.png
 ├── DAY 2Key Under the Mat.png
 ├── DAY 3 GONE PHISHING.png
+├── SQ1 - The Unwinnable Game (Side Quest proof image)
 └── ...
 ```
 
-*The structure will grow as new daily challenges are completed.*
+*The structure will grow as new daily challenges and separate event Side Quests are completed.*
 
 ## Disclaimer
 
