@@ -100,8 +100,6 @@ This day explored password-guessing techniques, targeted guesses based on public
 
 **Important:** No generated passwords or master password are published in this repository.
 
-[Open the detailed Day 02 notes](Day-02/README.md)
-
 ### Completion
 
 **Status:** ✅ Completed  
@@ -109,7 +107,7 @@ This day explored password-guessing techniques, targeted guesses based on public
 
 ### Evidence
 
-Screenshots from the challenge are stored in the `Day-02/Screenshots/` folder.
+The Day 02 completion screenshot is available in the repository root as `DAY 2Key Under the Mat.png`.
 
 ---
 
@@ -189,10 +187,6 @@ Advent-of-Cyber-2026/
 ├── DAY 1 WHO'S HOME.png
 ├── DAY 2Key Under the Mat.png
 ├── DAY 3 GONE PHISHING.png
-├── Day-02/
-│   ├── README.md
-│   ├── Notes.md
-│   └── Screenshots/
 └── ...
 ```
 
