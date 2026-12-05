@@ -13,6 +13,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 01 | Elf Impersonator | ✅ Completed | Windows Event Logs, account investigation, logon types, phishing awareness |
 | Day 02 | Building a Strong Password | ✅ Completed | Password guessing, credential stuffing, MFA, password managers |
 | Day 03 | Gone Phishing | ✅ Completed | Phishing detection, email analysis, social engineering, sender and link verification |
+| Day 04 | Home Alone — The Ghost of ECTO1 | ✅ Completed | SSH, Linux enumeration, system information, Apache service, Bash script analysis, regular expressions |
 
 ---
 
@@ -179,6 +180,73 @@ Not every phishing email contains a malicious link. The CFO gift-card request de
 
 ---
 
+## Day 04 — Home Alone: The Ghost of ECTO1
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Environment used:** Kali Linux connected to the TryHackMe VPN, then SSH to the authorised target  
+**Target machine:** ECTO1-WEB  
+**Objective:** Explore an old Linux web server, inspect its system and Apache service, review the ECTO1 assistant script, and identify the secret revealed by the script.
+
+### Connection and initial enumeration
+
+1. Connected Kali Linux to the TryHackMe network using the provided OpenVPN configuration.
+2. Checked target reachability with `ping -c 4 <target-ip>`.
+3. Connected to the machine over SSH using `ssh mcskidy@<target-ip>`.
+4. Used `pwd`, `ls`, `whoami`, and `hostname` to understand the current directory, available files, logged-in user, and machine name.
+5. Read `notes.txt` to understand the history of the ECTO1 project.
+
+### System information and service investigation
+
+| Command | Purpose |
+|---|---|
+| `uname -a` | Displays kernel and system architecture information. |
+| `lsb_release -a` | Displays Linux distribution and release details. |
+| `free -h` | Shows memory and swap usage in human-readable units. |
+| `df -h` | Shows filesystem disk usage. |
+| `systemctl status` | Checks the overall system service state. |
+| `systemctl status apache2` | Checks the Apache web server service. |
+
+The target was an Ubuntu 24.04 system running the Apache HTTP Server. The Apache service was active and running.
+
+### Web directory and script investigation
+
+1. Navigated to `/var/www/ecto1`.
+2. Listed the web application files: `call-ecto1.sh`, `index.html`, and `quotes.txt`.
+3. Inspected file permissions with `ls -l`.
+4. Reviewed `call-ecto1.sh` and followed the `reply()` function to understand how ECTO1 processes user input.
+5. Identified the first-priority regular-expression condition. It checks whether the lowercased input contains any of these keywords: `secret`, `code`, `password`, `christmas`, `xmas`, `santa`, `holiday`, or `winter`.
+6. When a matching keyword is found, the script prints the secret flag and returns before checking the other response conditions.
+
+### Key concepts learned
+
+- **SSH:** Secure remote access to a Linux machine.
+- **Linux enumeration:** Collecting information about users, directories, operating system, kernel, memory, and disk usage.
+- **systemd / systemctl:** Inspecting the state of Linux services.
+- **Apache:** A web server service that serves website content.
+- **Bash scripting:** Reading shell functions, variables, conditionals, and control flow.
+- **Regular expressions:** Matching input against a pattern of alternative keywords.
+- **Condition priority:** The script checks the flag-trigger condition before its other response rules, so the first matching condition determines the reply.
+
+### Evidence
+
+![Day 4 — Home Alone](DAY%204%20home%20Alone.png)
+
+### Completion
+
+**Status:** ✅ Room completed  
+**Result:** Inspected the ECTO1-WEB Linux host, confirmed the Apache service, analysed the Bash script, and recovered the secret flag.
+
+<details>
+<summary>Show Day 4 flag</summary>
+
+```text
+THM{m3rry_chr1stm4s_mcsk1dy}
+```
+
+</details>
+
+---
+
 ## 🎯 Advent of Cyber 2026 — Side Quests
 
 This section tracks the **Advent of Cyber 2026 event Side Quests separately** from the regular daily Advent of Cyber rooms above. Side Quests are not counted as regular AOC days.
@@ -239,6 +307,7 @@ Advent-of-Cyber-2026/
 ├── DAY 1 WHO'S HOME.png
 ├── DAY 2Key Under the Mat.png
 ├── DAY 3 GONE PHISHING.png
+├── DAY 4 home Alone.png
 ├── SQ1 - The Unwinnable Game (Side Quest proof image)
 └── ...
 ```
