@@ -14,6 +14,8 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 02 | Building a Strong Password | ✅ Completed | Password guessing, credential stuffing, MFA, password managers |
 | Day 03 | Gone Phishing | ✅ Completed | Phishing detection, email analysis, social engineering, sender and link verification |
 | Day 04 | Home Alone — The Ghost of ECTO1 | ✅ Completed | SSH, Linux enumeration, system information, Apache service, Bash script analysis, regular expressions |
+| Day 05 | Open House | ✅ Completed | OSINT, website reconnaissance, robots.txt, exposed information, document metadata, username investigation |
+| Day 06 | hLLM Alone | ✅ Completed | Large language models, next-token prediction, transformers, hallucinations, AI-assisted phishing analysis, security research |
 
 ---
 
@@ -245,6 +247,122 @@ THM{m3rry_chr1stm4s_mcsk1dy}
 
 </details>
 
+
+---
+
+## Day 05 — Open House
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 5 December 2026  
+**Environment used:** Kali Linux and browser-based TryHackMe room  
+**Objective:** Understand how attackers use publicly available information (OSINT) to personalise phishing and build a picture of a target.
+
+### Challenge overview
+
+The room highlights that highly personalised phishing often begins with information people and organisations have already exposed publicly. The defensive lesson is to understand what an attacker can discover before using that information to target employees.
+
+### Investigation workflow and notes
+
+1. **Checked target reachability** in the authorised lab. The target used during the investigation was `10.48.152.242`; ping received replies with no packet loss.
+2. **Enumerated exposed services** with Nmap. The observed services included HTTP on port 80 (Apache), SSH on port 22, and VNC on port 5901.
+3. **Inspected website discovery guidance** by requesting `/robots.txt`.
+4. The robots file disclosed the path `/archive/` through a `Disallow` entry. This is not access control: a path listed in robots.txt can still be publicly discoverable.
+5. Reviewed the room's document-metadata investigation concept. The attempted PDF metadata inspection did not complete because the PDF had not been downloaded locally; therefore, no metadata username is claimed here.
+6. Studied username discovery as an OSINT technique, including the use of tools such as Sherlock / WhatsMyName to check where a public username may be reused. Treat matches as leads that require manual verification, not proof of identity.
+
+### Key findings
+
+| Observation | Security significance |
+|---|---|
+| Apache web service on port 80 | Public web content can expose organisational information and paths. |
+| SSH on port 22 and VNC on port 5901 | Remote-access services should be restricted, hardened, and monitored. |
+| `robots.txt` disclosed `/archive/` | Robots directives are hints for crawlers, not a security boundary. |
+| Public document metadata can contain usernames or author details | Metadata should be reviewed and sanitised before documents are published. |
+| Reused usernames can connect public profiles | Reduce unnecessary public exposure and avoid reusing identifying handles where possible. |
+
+### Security concepts learned
+
+- **OSINT (Open-Source Intelligence):** Collecting and correlating information available from public sources.
+- **Website reconnaissance:** Reviewing public website content, paths, and exposed services to understand an organisation's attack surface.
+- **robots.txt:** A crawler instruction file; it does not protect or authenticate restricted content.
+- **Document metadata:** Properties such as author names and usernames can unintentionally disclose information.
+- **Username enumeration:** Searching for the same handle across services can reveal a broader public footprint.
+- **Privacy and phishing:** Details shared publicly can help attackers write convincing, personalised messages and guess security-related information.
+
+### Evidence
+
+![Day 5 — Open House room completion](DAY_5_OPEN_HOUSE.jpg)
+
+### Completion
+
+**Status:** ✅ Room completed (100% shown in TryHackMe completion evidence)  
+**Result:** Completed the Open House room and practised identifying information that may be exposed through public websites, service enumeration, crawler files, document metadata, and reused usernames.
+
+---
+
+## Day 06 — hLLM Alone
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 6 December 2026  
+**Environment used:** TryHackMe AI Agent panel (ELF and AIDE); no AttackBox or VM required  
+**Objective:** Understand how large language models generate text and use an LLM to support phishing analysis and security research.
+
+### Challenge overview
+
+The room explains how attackers can use large language models (LLMs) to generate convincing, highly personalised phishing emails at scale. It then introduces two agents: **ELF (Everyday Language Friend)** for learning LLM concepts and **AIDE (AI Investigation and Detection Engine)** for security-focused analysis.
+
+### Task 2 — Understanding LLMs with ELF
+
+1. Opened ELF and asked it to write a short out-of-office message for the Christmas period.
+2. Learned that an LLM generates text by predicting a likely next token from the context it has received.
+3. Understood that a token is roughly a word, although a word may be represented by one or multiple tokens.
+4. Learned the **next-token prediction** process: the model selects a token, adds it to the text, reads the updated context, and repeats.
+5. Reviewed the **transformer** architecture and its attention mechanism, which helps the model relate different parts of the input.
+6. Learned about **hallucinations**: an LLM can produce fluent, confident-sounding information that is false or unsupported.
+
+### Task 3 — Security analysis and research with AIDE
+
+#### Email analysis
+
+1. Asked AIDE to analyse an email and explain whether it was phishing.
+2. Supplied the sample Wareville HR email offering a fully paid December holiday.
+3. Identified the suspicious confirmation URL: `https://tbfc-holiday-2026.thm/confirm`.
+4. Compared the sender domain `warevile.thm` with the expected-looking `wareville.thm`; the spelling difference is a lookalike-domain / typosquatting indicator.
+5. Reviewed how unexpected rewards, urgency, and a request to click a confirmation link can be used as phishing lures.
+
+#### Harbour and lighthouse security research
+
+Followed the room's multi-stage research approach rather than asking for a final security plan immediately:
+
+1. `What is Wareville Harbour?`
+2. `What services are most critical to protect there?`
+3. `How can attackers exploit each of these services?`
+
+The final research stage focused on securing the lighthouse sensor. The key learning was to build context step by step, validate AI-generated claims, and avoid blindly trusting an LLM—especially when the model may hallucinate.
+
+### Key concepts learned
+
+- **Large Language Model (LLM):** A model trained on large text datasets to generate and interpret language.
+- **Next-token prediction:** Predicting the next token from the preceding context, repeatedly, to generate output.
+- **Transformer:** The neural-network architecture used by modern LLMs; attention helps connect relevant parts of the input.
+- **Hallucination:** Plausible-sounding but incorrect or unsupported AI output.
+- **AI-assisted phishing analysis:** Using an LLM to review sender details, links, urgency, and suspicious content.
+- **Lookalike domains / typosquatting:** Registering or using a domain with a small spelling difference to resemble a trusted domain.
+- **Multi-stage prompting:** Asking broad questions first, then narrowing the research to critical assets, threats, and protections.
+- **Human verification:** AI output is an aid to investigation, not a substitute for evidence and analyst judgement.
+
+### Evidence
+
+![Day 6 — hLLM Alone room completion](DAY_6_hLLM_Alone.jpg)
+
+### Completion
+
+**Status:** ✅ Room completed (100% shown in TryHackMe completion evidence)  
+**Result:** Completed the hLLM Alone room, explored LLM text generation with ELF, and used AIDE for phishing-email analysis and staged harbour / lighthouse security research.
+
+> **Note:** This README records the findings and learning that were observed during the investigation. It does not publish an unverified lighthouse flag or an unconfirmed answer phrase.
+
+
 ---
 
 ## 🎯 Advent of Cyber 2026 — Side Quests
@@ -308,6 +426,8 @@ Advent-of-Cyber-2026/
 ├── DAY 2Key Under the Mat.png
 ├── DAY 3 GONE PHISHING.png
 ├── DAY 4 home Alone.png
+├── DAY_5_OPEN_HOUSE.jpg
+├── DAY_6_hLLM_Alone.jpg
 ├── SQ1 - The Unwinnable Game (Side Quest proof image)
 └── ...
 ```
