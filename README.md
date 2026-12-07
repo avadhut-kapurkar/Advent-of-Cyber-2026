@@ -415,6 +415,65 @@ Investigated and exploited weaknesses in a simulated web application and its Lin
 
 Completion screenshot: **SQ1 — The Unwinnable Game**. The screenshot is intended as proof of completion for this separate Side Quest.
 
+
+### SQ2 — Box Office
+
+**Event:** Advent of Cyber 2026 — Side Quest 2  
+**Challenge title:** Box Office — *Word Travels Fast*  
+**Category:** File Forensics  
+**Difficulty:** Medium  
+**Points shown in the supplied task page:** 30  
+**Target:** The Bandit Yeti's video message; no target machine  
+**Environment used:** Kali Linux  
+**Required answer format:** `ABC-DEFGH` (three letters, a hyphen, five letters)  
+**Evidence:** [SQ2 Box Office completion screenshot](SQ2%20Box%20Office.png)
+
+#### Challenge overview
+
+The Yeti's broadcast from Mt. Ransommit contains a hidden code needed to continue the climb. The task is to investigate the supplied video/tape and recover the code. The scope is the Yeti's video message only; there is no machine to attack.
+
+#### Investigation workflow and notes
+
+1. Started in Kali Linux and checked the downloaded challenge files in `~/Downloads`.
+2. Identified the supplied video file as `challenge-1794812965658(1).mp4` and investigated its media contents. The audio track was also extracted/handled as `yeti_audio.wav`.
+3. Tried media inspection with FFmpeg tools. The local `ffprobe` command was unavailable at first; installing FFmpeg was blocked by Kali repository 404 errors, so the investigation continued with tools already available.
+4. Used command-line inspection such as `strings`, `xxd`, `readelf`, `grep`, and `sed` to inspect the challenge artefacts and the embedded game executable.
+5. Inspected the `yeti_game` ELF and generated/used `game_code_correct.txt` to examine its disassembly.
+6. Located the embedded map data at file offset `0x965176` and decoded a 76 × 28 map using the XOR byte key:
+   `(11*x + 29*y + 0x37) & 0xff`.
+7. Examined the decoded map, including the enclosed puzzle area, uppercase target markers (`B`, `C`, `D`, `F`–`J`), lowercase crate markers (`a`, `b`, `c`, `d`), and player marker (`@`).
+8. Read the relevant disassembly around the map-scanning and movement logic. The code stores the lowercase tile coordinates, tracks visited positions, and uses flood-fill/reachability logic before rendering the puzzle.
+9. The remaining task logic is to interpret the puzzle state and recover the Yeti's code in the exact `ABC-DEFGH` format.
+
+#### Commands and tools used
+
+| Tool / command | Purpose |
+|---|---|
+| `strings` | Search printable strings in the supplied media / binary files. |
+| `ffplay -nodisp -af "atempo=0.75" yeti_audio.wav` | Listen to the extracted audio at a slower playback rate without opening a video window. |
+| `xxd -s 0x964ec0 -l 120 -g 1 yeti_game` | Inspect raw bytes at a selected binary offset. |
+| `readelf -lW yeti_game` | Inspect ELF program headers and executable layout. |
+| `grep -nEi ... game_code_correct.txt` | Find relevant comparisons and call instructions in the disassembly. |
+| `sed -n '980,1135p' game_code_correct.txt` | Read a focused range of disassembled instructions. |
+| Python | Read bytes at offset `0x965176`, apply the XOR key, and reconstruct the 76 × 28 map. |
+
+#### Key concepts learned
+
+- **File forensics:** Investigating supplied files and media artefacts rather than attacking a live target.
+- **Media analysis:** Separating and inspecting video and audio components.
+- **ELF analysis:** Understanding the structure of a Linux executable and its program headers.
+- **Hex inspection:** Using offsets and raw byte views to locate embedded data.
+- **Disassembly:** Reading machine instructions to understand how a program scans, stores, and processes map data.
+- **XOR decoding:** Reversing a byte-level transformation with a repeatable key formula.
+- **Grid reconstruction:** Converting decoded bytes into a readable two-dimensional map.
+- **Flood fill / reachability:** Understanding how the embedded game checks connected or reachable map positions.
+- **Evidence-based solving:** Following the actual binary logic rather than guessing the final code.
+
+#### Evidence and completion notes
+
+The SQ2 evidence image is stored in the repository as `SQ2 Box Office.png`. The write-up records the analysis performed in Kali and the puzzle-reconstruction findings. The exact final code is intentionally not written here because the available investigation notes do not independently confirm the accepted submission value.
+
+
 ---
 
 ## Repository structure
@@ -428,7 +487,8 @@ Advent-of-Cyber-2026/
 ├── DAY 4 home Alone.png
 ├── DAY_5_OPEN_HOUSE.jpg
 ├── DAY_6_hLLM_Alone.jpg
-├── SQ1 - The Unwinnable Game (Side Quest proof image)
+├── SQ1 The Unwinnable Game.png
+├── SQ2 Box Office.png
 └── ...
 ```
 
