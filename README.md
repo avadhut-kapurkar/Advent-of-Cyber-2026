@@ -16,6 +16,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 04 | Home Alone — The Ghost of ECTO1 | ✅ Completed | SSH, Linux enumeration, system information, Apache service, Bash script analysis, regular expressions |
 | Day 05 | Open House | ✅ Completed | OSINT, website reconnaissance, robots.txt, exposed information, document metadata, username investigation |
 | Day 06 | hLLM Alone | ✅ Completed | Large language models, next-token prediction, transformers, hallucinations, AI-assisted phishing analysis, security research |
+| Day 07 | Home (Page) Alone | ✅ Completed | HTML, CSS, JavaScript, DNS, HTTP/HTTPS, GET and POST requests, headers, cookies, phishing website analysis |
 
 ---
 
@@ -362,6 +363,75 @@ The final research stage focused on securing the lighthouse sensor. The key lear
 
 > **Note:** This README records the findings and learning that were observed during the investigation. It does not publish an unverified lighthouse flag or an unconfirmed answer phrase.
 
+
+
+---
+
+## Day 07 — Home (Page) Alone
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Challenge tasks:** How a Web Page Is Made; GET Bandits and Their Site  
+**Environment used:** TryHackMe browser-based website simulation and the room's request-inspection panel  
+**Objective:** Investigate the suspicious holiday-confirmation website, understand how a browser loads a web page, and identify the DNS and HTTP details visible in the browser's request and server response.
+
+### Challenge overview
+
+The investigation focused on the phishing URL sent in the fake fully paid December holiday email:
+
+`https://tbfc-holiday-2026.thm/confirm`
+
+The page posed as a TBFC Holiday Gift Portal. It requested employee details, daily systems and applications, the current system password, and the team's security tools. These requests were inconsistent with a simple holiday confirmation and indicated an attempt to collect sensitive organisational information.
+
+### Investigation workflow
+
+1. **Inspected the website (The Site):** Reviewed the page presented to the employee and noted the requested personal and organisational information, including the current system password.
+2. **Read the HTML and CSS (The Code):** Examined the page structure, form fields, styling, and submission configuration.
+3. **Identified the form submission behaviour:** The form used `method="POST"` and `action="/submit"`, indicating that a submission is intended to be sent to the `/submit` endpoint using HTTP POST.
+4. **Reviewed the CSS:** Found the actual page background declaration, `background: #fdf6e3`. This is the value in the phishing page's source, distinct from the separate CSS example in the lesson.
+5. **Inspected the browser request (The Request):** Reviewed the DNS lookup, HTTP request headers, and server response shown by the room.
+6. **Connected the web concepts:** Followed how the browser resolves a domain through DNS, connects to the resulting IP address, requests a page using HTTP, and receives a response containing the page content and headers.
+
+### Key findings
+
+| Evidence | Finding | Meaning |
+|---|---|---|
+| Suspicious URL | `https://tbfc-holiday-2026.thm/confirm` | Holiday-confirmation link used in the phishing email |
+| DNS result | `10.10.87.42` | IP address returned for `tbfc-holiday-2026.thm` in the room |
+| Page request | `GET /confirm HTTP/1.1` | Browser requested the confirmation page |
+| Host header | `tbfc-holiday-2026.thm` | Requested domain |
+| User-Agent | `Mozilla/5.0` | Browser identification value shown in the request |
+| Accept header | `text/html` | Browser indicated that it accepts HTML |
+| Server status | `200 OK` | Server successfully returned the requested page |
+| Response content type | `text/html` | Response body contained an HTML page |
+| Response content length | `1842` bytes | Size reported for the HTML response |
+| Cookie header | `session=abc123; HttpOnly` | Server set a session cookie marked HttpOnly |
+| Form configuration | `POST /submit` | Form submission target and HTTP method in the page source |
+| Page background | `#fdf6e3` | Actual background colour declared in the page CSS |
+
+### Security concepts learned
+
+- **HTML:** Defines the structure and content of a web page using elements such as headings, paragraphs, forms, labels, and inputs.
+- **CSS:** Controls the visual presentation of HTML, including colours, fonts, and layout.
+- **JavaScript:** Adds behaviour and interactivity to web pages, such as animations and dynamic actions.
+- **DNS resolution:** Translates a human-readable domain name into an IP address that a computer can connect to.
+- **HTTP request and response:** The browser sends a request and the web server returns a status line, headers, and response content.
+- **GET and POST:** GET is commonly used to retrieve a page; POST is commonly used to submit form data.
+- **HTTP headers:** Provide request and response metadata, including Host, User-Agent, Accept, Content-Type, and Content-Length.
+- **HTTP status codes:** `200 OK` indicates a successful request; other status codes communicate different outcomes.
+- **Cookies and sessions:** Cookies can help a server maintain a browser session. The `HttpOnly` attribute prevents ordinary JavaScript access to that cookie; it does not itself encrypt the cookie.
+- **HTTPS:** Uses encryption to protect traffic between the browser and server while retaining the HTTP request/response model.
+- **Phishing and credential harvesting:** A page that asks for passwords and internal security details under an unrelated pretext should be treated as malicious.
+
+### Evidence
+
+![Day 7 — Home (Page) Alone room completion](DAY%207%20Home%20(Page)%20Alone.png)
+
+### Completion
+
+**Status:** ✅ Room completed  
+**Result:** Completed the web-page and HTTP investigation, identified the malicious domain's IP address, inspected the browser's User-Agent and the server's successful response status, and documented the phishing page's attempt to collect employee and organisational information.
+
+> **Safety note:** The page's password field was treated as suspicious. No real account password should be entered into a phishing page.
 
 ---
 
