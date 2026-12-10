@@ -17,6 +17,8 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 05 | Open House | ✅ Completed | OSINT, website reconnaissance, robots.txt, exposed information, document metadata, username investigation |
 | Day 06 | hLLM Alone | ✅ Completed | Large language models, next-token prediction, transformers, hallucinations, AI-assisted phishing analysis, security research |
 | Day 07 | Home (Page) Alone | ✅ Completed | HTML, CSS, JavaScript, DNS, HTTP/HTTPS, GET and POST requests, headers, cookies, phishing website analysis |
+| Day 08 | Behind Every Door | ✅ Completed | Directory brute-forcing, Gobuster, web content discovery, website access-control investigation |
+| Day 09 | Next Door Neighbour | ✅ Completed | IDOR, insecure direct object references, URL parameters, authentication vs authorisation, account enumeration |
 
 ---
 
@@ -433,6 +435,97 @@ The page posed as a TBFC Holiday Gift Portal. It requested employee details, dai
 
 > **Safety note:** The page's password field was treated as suspicious. No real account password should be entered into a phishing page.
 
+
+---
+
+## Day 08 — Behind Every Door
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 8 December 2026  
+**Environment used:** TryHackMe AttackBox  
+**Objective:** Learn directory brute-forcing with Gobuster to discover hidden website paths and investigate how discovered web content can expose an application's administrative functionality.
+
+### Challenge overview
+
+The room focused on discovering directories and files that are not linked from a website's homepage. Gobuster automates requests for candidate paths and helps identify resources that may otherwise remain unnoticed.
+
+### Key concepts learned
+
+- **Directory brute-forcing:** Testing a wordlist of likely directory and file names against a web server.
+- **Gobuster:** A command-line tool used for discovering web content such as directories and files.
+- **HTTP status codes:** Interpreting server responses to distinguish discovered paths from missing resources or access restrictions.
+- **Web reconnaissance:** Mapping an application's exposed content before investigating its security.
+- **Access control:** A hidden or unlinked page is not protected merely because ordinary visitors cannot see a link to it.
+
+### Evidence
+
+![Day 8 — Behind Every Door room completion](DAY%208%20Behind%20Every%20Door.png)
+
+### Completion
+
+**Status:** ✅ Room completed (100% shown in TryHackMe completion evidence)  
+**Result:** Completed the Behind Every Door room and practised using Gobuster for web directory discovery.
+
+---
+
+## Day 09 — Next Door Neighbour
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 9 December 2026  
+**Environment used:** TryHackMe AttackBox with Python `requests` and BeautifulSoup  
+**Objective:** Investigate an Insecure Direct Object Reference (IDOR) vulnerability in the Wareville Gazette subscriber portal and understand why authentication alone does not provide authorisation to every account.
+
+### Challenge overview
+
+The Gazette portal used the `user_id` URL parameter to select which subscriber account to display. After signing in as McSkidy, the account page used `user_id=54`. The application accepted a different account ID without checking whether the logged-in subscriber was authorised to view that account.
+
+### Investigation workflow
+
+1. Connected to the authorised TryHackMe lab machine and confirmed that the Gazette portal was reachable.
+2. Inspected the login form and identified the POST parameters `username` and `password`.
+3. Signed in with the room-provided McSkidy subscriber credentials and received the account URL `/account.php?user_id=54`.
+4. Used a Python `requests.Session()` to preserve the authenticated session cookie between requests.
+5. Requested `/account.php?user_id=1` using the same authenticated session.
+6. Parsed the returned HTML with BeautifulSoup and inspected the account details and private account notes.
+7. Identified account 1 as Wendell Barlowe, the Gazette's Head of Security, and recovered the portal recovery key shown in the notes.
+
+### Key findings
+
+| Evidence | Finding | Security significance |
+|---|---|---|
+| URL parameter | `user_id` | Controls which account record the page requests. |
+| McSkidy account | `user_id=54` | The authenticated subscriber's own account. |
+| Head of Security account | `user_id=1` | A different subscriber record was returned in the same session. |
+| Missing ownership check | The server accepted the changed ID | The application authenticated the session but did not authorise access to the requested account. |
+
+### Security concepts learned
+
+- **IDOR (Insecure Direct Object Reference):** A user-controlled identifier is used to access an object without a proper permission check.
+- **Authentication:** Establishes who the user is.
+- **Authorisation:** Checks whether that user is allowed to access the specific requested resource.
+- **Enumeration:** Systematically testing identifiers to discover other records; applications should prevent unauthorised access regardless of how an identifier is guessed.
+- **Session cookies:** Preserve the authenticated session across multiple HTTP requests.
+- **Parameter tampering:** Changing a request parameter can reveal whether the server relies on client-controlled values without validating access rights.
+- **Secure design:** Every request for a private record must enforce server-side object-level authorisation. Hiding or changing the identifier is not a fix.
+
+### Evidence
+
+![Day 9 — Next Door Neighbour room completion](DAY%209%20Next%20Door%20Neighbour.png)
+
+### Completion
+
+**Status:** ✅ Room completed (100% shown in TryHackMe completion evidence)  
+**Result:** Demonstrated the IDOR issue in the authorised lab, accessed the Head of Security account through the vulnerable account identifier, and recovered the room flag.
+
+<details>
+<summary>Show Day 9 flag</summary>
+
+```text
+THM{n3v3r_ch3ck3d_th3_t1ck3t}
+```
+
+</details>
+
 ---
 
 ## 🎯 Advent of Cyber 2026 — Side Quests
@@ -557,6 +650,9 @@ Advent-of-Cyber-2026/
 ├── DAY 4 home Alone.png
 ├── DAY_5_OPEN_HOUSE.jpg
 ├── DAY_6_hLLM_Alone.jpg
+├── DAY 7 Home (Page) Alone.png
+├── DAY 8 Behind Every Door.png
+├── DAY 9 Next Door Neighbour.png
 ├── SQ1 The Unwinnable Game.png
 ├── SQ2 Box Office.png
 └── ...
