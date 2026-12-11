@@ -19,6 +19,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 07 | Home (Page) Alone | ✅ Completed | HTML, CSS, JavaScript, DNS, HTTP/HTTPS, GET and POST requests, headers, cookies, phishing website analysis |
 | Day 08 | Behind Every Door | ✅ Completed | Directory brute-forcing, Gobuster, web content discovery, website access-control investigation |
 | Day 09 | Next Door Neighbour | ✅ Completed | IDOR, insecure direct object references, URL parameters, authentication vs authorisation, account enumeration |
+| Day 10 | Let Myself In | ✅ Completed | SQL injection, login bypass, secure authentication, input handling and prevention |
 
 ---
 
@@ -528,6 +529,44 @@ THM{n3v3r_ch3ck3d_th3_t1ck3t}
 
 ---
 
+## Day 10 — Let Myself In
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 10 December 2026  
+**Completion:** 100%  
+**Objective:** Learn how attackers use SQL injection to bypass logins, and how to prevent it.
+
+### Challenge overview
+
+The room focuses on SQL injection as a vulnerability that can affect authentication forms. It introduces how unsafe handling of user input can allow an attacker to interfere with an application's database query and bypass a login check.
+
+### Key concepts
+
+- **SQL injection (SQLi):** A vulnerability that occurs when untrusted input is incorporated into SQL queries without safe handling.
+- **Authentication bypass:** A possible impact when an application's login query can be manipulated.
+- **Parameterized queries / prepared statements:** A primary defence that keeps SQL code separate from user-supplied values.
+- **Input handling:** Validate input where appropriate, but do not rely on input filtering as the main SQL injection defence.
+- **Least privilege:** Limit the database account's permissions to only what the application needs.
+- **Safe error handling:** Avoid exposing database details in user-facing error messages.
+
+### Prevention lessons
+
+1. Use parameterized queries or prepared statements for database operations.
+2. Avoid building SQL statements by concatenating user input.
+3. Apply least-privilege permissions to application database accounts.
+4. Handle database errors safely and log useful details securely.
+5. Test authentication and database interactions for injection vulnerabilities.
+
+### Evidence
+
+![Day 10 — Let Myself In room completion](DAY%2010%20Let%20Myself%20In.png)
+
+**Status:** ✅ Room completed (100% shown in the supplied TryHackMe screenshot).
+
+> **Note:** This write-up is limited to the information visible in the completion screenshot and the room's stated learning objective. No specific payload, flag, or hands-on result is claimed here.
+
+---
+
 ## 🎯 Advent of Cyber 2026 — Side Quests
 
 This section tracks the **Advent of Cyber 2026 event Side Quests separately** from the regular daily Advent of Cyber rooms above. Side Quests are not counted as regular AOC days.
@@ -653,6 +692,7 @@ Advent-of-Cyber-2026/
 ├── DAY 7 Home (Page) Alone.png
 ├── DAY 8 Behind Every Door.png
 ├── DAY 9 Next Door Neighbour.png
+├── DAY 10 Let Myself In.png
 ├── SQ1 The Unwinnable Game.png
 ├── SQ2 Box Office.png
 └── ...
