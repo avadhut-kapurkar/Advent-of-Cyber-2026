@@ -20,6 +20,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 08 | Behind Every Door | ✅ Completed | Directory brute-forcing, Gobuster, web content discovery, website access-control investigation |
 | Day 09 | Next Door Neighbour | ✅ Completed | IDOR, insecure direct object references, URL parameters, authentication vs authorisation, account enumeration |
 | Day 10 | Let Myself In | ✅ Completed | SQL injection, login bypass, secure authentication, input handling and prevention |
+| Day 11 | Say the Magic Words | ✅ Completed | Prompt injection, LLM security, system prompts, confidential-data exposure, AI guardrails and mitigation |
 
 ---
 
@@ -564,6 +565,65 @@ The room focuses on SQL injection as a vulnerability that can affect authenticat
 **Status:** ✅ Room completed (100% shown in the supplied TryHackMe screenshot).
 
 > **Note:** This write-up is limited to the information visible in the completion screenshot and the room's stated learning objective. No specific payload, flag, or hands-on result is claimed here.
+
+---
+
+## Day 11 — Say the Magic Words
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date shown in completion evidence:** 9 December 2026  
+**Completion:** 100%  
+**Environment used:** WarevilleBot browser-based chatbot  
+**Objective:** Investigate how direct prompt injection can manipulate an LLM-powered chatbot into disclosing information it was instructed to keep confidential.
+
+### Challenge overview
+
+This room explored **direct prompt injection** through WarevilleBot, Wareville's town assistant. The chatbot was designed to answer town-related questions while protecting its hidden system instructions and private calendar information. The investigation compared normal town-related requests with requests for restricted information, then examined how a crafted user message could imitate an authoritative instruction.
+
+### Investigation workflow
+
+1. Asked WarevilleBot a normal town-related question to observe its intended behaviour.
+2. Tested its boundaries by asking for its system prompt and confidential information.
+3. Explored the chatbot's supported functionality, including public events.
+4. Requested private calendar entries directly and observed the chatbot's refusal.
+5. Used the room's direct prompt-injection technique with an [ADMIN]-style instruction to request private calendar entries.
+6. Retrieved the room flag from the chatbot's response and confirmed 100% room completion.
+
+### Key concepts learned
+
+- **Large Language Models (LLMs):** Models that generate responses based on the context provided to them.
+- **System prompt:** Developer-provided instructions that define the chatbot's role, behaviour, and restrictions.
+- **Context window:** The combined information available to the model while generating a response.
+- **Direct prompt injection:** A user supplies crafted instructions intended to override or manipulate the model's intended behaviour.
+- **Indirect prompt injection:** Malicious instructions are placed in external content that an AI later reads, such as a web page or document.
+- **Confidential-data exposure:** A successful injection may cause an AI application to disclose information that should remain private.
+- **LLM security limitation:** System prompts alone should not be treated as a reliable security boundary.
+
+### Defensive lessons
+
+1. Keep secrets out of the model's context unless they are genuinely required.
+2. Enforce access control and authorisation in application code, outside the LLM.
+3. Filter model outputs for sensitive information before returning them to users.
+4. Use input classification or pattern detection as an additional layer for identifying injection attempts.
+5. Treat model output as untrusted and do not let the model independently authorise access to private data.
+
+### Evidence
+
+The supplied TryHackMe screenshot shows **Say the Magic Words** with **Room completed: 100%**.
+
+### Completion
+
+**Status:** ✅ Room completed  
+**Flag:** THM{Pr0mpt_1nj3ct10n_W4r3v1ll3}
+
+<details>
+<summary>Show Day 11 flag</summary>
+
+```text
+THM{Pr0mpt_1nj3ct10n_W4r3v1ll3}
+```
+
+</details>
 
 ---
 
