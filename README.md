@@ -21,6 +21,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 09 | Next Door Neighbour | ✅ Completed | IDOR, insecure direct object references, URL parameters, authentication vs authorisation, account enumeration |
 | Day 10 | Let Myself In | ✅ Completed | SQL injection, login bypass, secure authentication, input handling and prevention |
 | Day 11 | Say the Magic Words | ✅ Completed | Prompt injection, LLM security, system prompts, confidential-data exposure, AI guardrails and mitigation |
+| Day 12 | Race Conditions | ✅ Flag obtained | Race conditions, concurrent HTTP requests, Python threading, API testing, atomicity and backend state management |
 
 ---
 
@@ -621,6 +622,75 @@ The supplied TryHackMe screenshot shows **Say the Magic Words** with **Room comp
 
 ```text
 THM{Pr0mpt_1nj3ct10n_W4r3v1ll3}
+```
+
+</details>
+
+---
+
+## Day 12 — Race Conditions
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date:** 13 December 2026  
+**Environment used:** TryHackMe AttackBox, Python 3, and the `requests` library  
+**Objective:** Investigate a race condition in the Wareville Incident Review Portal and understand how concurrent requests can cause a backend operation intended to happen once to execute multiple times.
+
+### Challenge overview
+
+The Wareville Incident Review Portal reviews suspicious activity reports and can issue a temporary investigation token. The intended rule is **one investigation token per report**. The vulnerability occurs because the backend checks whether a token has already been issued, generates a token, and only then updates the report state. Multiple requests can pass the check before that state update is complete.
+
+The AI-assisted reviewer was not the root cause. It classified the report as high risk and recommended issuing a token; the backend was responsible for enforcing the one-token rule.
+
+### Investigation workflow
+
+1. Started the TryHackMe lab machine and AttackBox, then confirmed that the target web service was reachable.
+2. Used `curl` to inspect the portal and its JavaScript file, `/static/app.js`.
+3. Identified the report details endpoint: `GET /api/reports/12`.
+4. Inspected the client-side code and identified the token-generation request: `POST /api/reports/12/issue-token`.
+5. Checked the initial report state. It was `Unprocessed`, `token_issued: false`, with `token_count: 0`.
+6. Reset the lab using `POST /api/reset` to ensure the test began from a clean state.
+7. Created a Python script using `concurrent.futures.ThreadPoolExecutor` and `requests` to send ten requests concurrently to the token-generation endpoint.
+8. Observed ten successful responses, each containing a different investigation token.
+9. Queried the report endpoint again and confirmed `race_condition_confirmed: true`, `token_count: 10`, and the revealed room flag.
+
+### Key findings
+
+| Evidence | Finding | Security significance |
+|---|---|---|
+| Report ID | `12` | All concurrent requests targeted the same report. |
+| Sensitive action | `POST /api/reports/12/issue-token` | This endpoint performs the state-changing token-generation action. |
+| Initial state | `token_issued: false`, `token_count: 0` | The report had no investigation token before the test. |
+| Concurrent test | 10 successful responses | Multiple requests passed the backend validation and generated tokens. |
+| Final state | `race_condition_confirmed: true`, `token_count: 10` | The one-token-per-report rule was not enforced under concurrent access. |
+| Root cause | Backend timing/state-management flaw | The AI classifier only supplied a recommendation; it did not cause the duplicate token generation. |
+
+### Security concepts learned
+
+- **Race condition:** A timing flaw that occurs when concurrent operations interact with shared state and the result depends on their execution order.
+- **Concurrent requests:** Requests that overlap in time can reach a backend before an earlier request has finished updating shared state.
+- **Check-then-act flaw:** Checking a condition and changing state in separate, unprotected steps can allow multiple requests to pass the same check.
+- **HTTP methods:** `POST` was used for the state-changing token-generation action; `GET` was used to retrieve report state.
+- **Python concurrency:** `concurrent.futures.ThreadPoolExecutor` can run multiple request tasks concurrently.
+- **Backend security enforcement:** A user interface or AI recommendation is not a substitute for server-side validation and state protection.
+
+### Prevention lessons
+
+1. Use an **atomic operation** so validation and state change happen as one indivisible action.
+2. Use appropriate **database transactions and locking** to coordinate concurrent updates.
+3. Enforce a **unique database constraint** so a report cannot have more than one valid token.
+4. Design **idempotent operations** so repeated requests for the same logical action do not create duplicate records.
+5. Enforce security rules on the backend rather than relying on client-side button state or AI recommendations.
+
+### Completion
+
+**Status:** ✅ Task 2 completed; race-condition flag obtained.  
+**Result:** Confirmed that ten concurrent requests generated ten investigation tokens for Report #12, demonstrating the backend race condition.
+
+<details>
+<summary>Show Day 12 flag</summary>
+
+```text
+THM{one_token_too_many}
 ```
 
 </details>
