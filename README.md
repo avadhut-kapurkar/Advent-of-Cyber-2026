@@ -22,6 +22,7 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 10 | Let Myself In | ✅ Completed | SQL injection, login bypass, secure authentication, input handling and prevention |
 | Day 11 | Say the Magic Words | ✅ Completed | Prompt injection, LLM security, system prompts, confidential-data exposure, AI guardrails and mitigation |
 | Day 12 | Race Conditions | ✅ Flag obtained | Race conditions, concurrent HTTP requests, Python threading, API testing, atomicity and backend state management |
+| Day 13 | Neighbourhood Watch | ✅ Completed | SIEM, log analysis, events vs alerts, network connections, evidence correlation and incident escalation |
 
 ---
 
@@ -695,6 +696,70 @@ THM{one_token_too_many}
 
 </details>
 
+
+---
+
+## Day 13 — Neighbourhood Watch
+
+**Platform:** TryHackMe — Advent of Cyber 2026  
+**Date:** 14 December 2026  
+**Environment used:** Browser-based SIEM investigation lab  
+**Objective:** Analyse network activity, distinguish events from alerts, correlate evidence with operational context, and decide when suspicious activity should be escalated.
+
+### Challenge overview
+
+This room focused on investigating unusual network activity through SIEM data. The key lesson was to avoid treating every event as an incident automatically: an analyst must correlate the log evidence with context, such as an approved maintenance schedule, before deciding what action to take.
+
+### Investigation workflow
+
+1. Reviewed the SIEM investigation view and identified the relevant host and detection-rule context.
+2. Compared normal connection records and identified **`SCHOOL-LAPTOP-03`** as the source of the normal connection to **`school.wareville.local`**.
+3. Distinguished an individual **event** (a recorded activity) from an **alert** (a notification generated when activity matches a detection rule).
+4. Checked the available maintenance context rather than assuming that an alert by itself proved an incident.
+5. Investigated the grid-related connection records and identified the unapproved destination **`10.10.24.19`**.
+6. Correlated the repeated connections with the controller's loss of heartbeat. The unapproved destination had been contacted three times before the heartbeat stopped.
+7. Identified the affected asset as **`GRID-TRAIN-01`** and selected **Escalate for investigation** as the appropriate next action.
+
+### Key findings
+
+| Evidence | Finding | Security significance |
+|---|---|---|
+| Normal connection source | `SCHOOL-LAPTOP-03` | Helped establish the expected source of normal network activity. |
+| Normal destination | `school.wareville.local` | Provided a baseline for comparison. |
+| Unapproved destination | `10.10.24.19` | Required investigation because it was not an approved destination. |
+| Repeated activity | Three connections to the unapproved destination | Repetition strengthened the need to investigate the activity. |
+| Operational impact | The controller stopped sending its heartbeat | Connected the network activity with a possible service or device impact. |
+| Affected asset | `GRID-TRAIN-01` | Identified the asset to include in the hand-off. |
+| Recommended action | Escalate for investigation | Preserved the evidence without making an unsupported attribution. |
+
+### Security concepts learned
+
+- **SIEM (Security Information and Event Management):** Collects and helps analyse security-related logs from different systems.
+- **Logs:** Records of activities that can be searched and correlated during an investigation.
+- **Detection rules:** Conditions used to identify activity that may require attention.
+- **Events vs alerts:** An event records something that happened; an alert highlights activity that matched a detection condition.
+- **Contextual analysis:** Maintenance schedules and other operational information help determine whether activity is expected.
+- **Evidence correlation:** Combining connection records with host or controller status provides a clearer picture than relying on one record.
+- **Incident escalation:** Escalate suspicious activity with the affected asset and supporting observations; do not claim an attacker identity without evidence.
+
+### Evidence
+
+![Day 13 — Neighbourhood Watch room completion](DAY%2013%20Neighbourhood%20Watch.png)
+
+### Completion
+
+**Status:** ✅ Room completed  
+**Result:** Completed the Neighbourhood Watch investigation, identified the unapproved destination and affected asset, correlated the connection activity with the controller heartbeat loss, and selected escalation for further investigation.
+
+<details>
+<summary>Show Day 13 flag</summary>
+
+```text
+THM{EV1DENCE_B4_CL41MS}
+```
+
+</details>
+
 ---
 
 ## 🎯 Advent of Cyber 2026 — Side Quests
@@ -823,6 +888,7 @@ Advent-of-Cyber-2026/
 ├── DAY 8 Behind Every Door.png
 ├── DAY 9 Next Door Neighbour.png
 ├── DAY 10 Let Myself In.png
+├── DAY 13 Neighbourhood Watch.png
 ├── SQ1 The Unwinnable Game.png
 ├── SQ2 Box Office.png
 └── ...
