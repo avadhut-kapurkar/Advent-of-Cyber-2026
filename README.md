@@ -23,17 +23,17 @@ My 24-day **TryHackMe Advent of Cyber 2026** learning journey. This repository d
 | Day 11 | Say the Magic Words | ✅ Completed | Prompt injection, LLM security, system prompts, confidential-data exposure, AI guardrails and mitigation |
 | Day 12 | Race Conditions | ✅ Flag obtained | Race conditions, concurrent HTTP requests, Python threading, API testing, atomicity and backend state management |
 | Day 13 | Neighbourhood Watch | ✅ Completed | SIEM, log analysis, events vs alerts, network connections, evidence correlation and incident escalation |
-| Day 14 | The Pickpocket | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 15 | Who Turned Out the Lights | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 16 | Footprints in the Snow | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 17 | Unwrap the Evidence | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 18 | Homemade | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 19 | Battle Plan | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 20 | Casing the Joint | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 21 | Top of the Stairs | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 22 | Booby-Trapped Invite | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 23 | IAM Home Alone | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
-| Day 24 | Merry Christmas, Ya Filthy Animal | 📸 Evidence uploaded | Challenge evidence recorded; detailed notes not yet added |
+| Day 14 | The Pickpocket | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 15 | Who Turned Out the Lights | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 16 | Footprints in the Snow | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 17 | Unwrap the Evidence | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 18 | Homemade | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 19 | Battle Plan | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 20 | Casing the Joint | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 21 | Top of the Stairs | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 22 | Booby-Trapped Invite | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 23 | IAM Home Alone | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
+| Day 24 | Merry Christmas, Ya Filthy Animal | ✅ Completed | Challenge evidence recorded; detailed notes not yet added |
 
 ---
 
@@ -776,7 +776,7 @@ THM{EV1DENCE_B4_CL41MS}
 ## Day 14 — The Pickpocket
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -792,7 +792,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 15 — Who Turned Out the Lights
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -808,7 +808,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 16 — Footprints in the Snow
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -824,7 +824,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 17 — Unwrap the Evidence
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -840,7 +840,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 18 — Homemade
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -856,7 +856,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 19 — Battle Plan
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -872,7 +872,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 20 — Casing the Joint
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -888,7 +888,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 21 — Top of the Stairs
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -904,7 +904,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 22 — Booby-Trapped Invite
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -920,7 +920,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 23 — IAM Home Alone
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
@@ -936,7 +936,7 @@ The screenshot above is the evidence file currently available in the repository.
 ## Day 24 — Merry Christmas, Ya Filthy Animal
 
 **Platform:** TryHackMe — Advent of Cyber 2026  
-**Documentation status:** Evidence screenshot uploaded to this repository  
+**Status:** ✅ Completed  
 **Objective:** The challenge title is recorded here; detailed investigation notes are not included until the task workflow and findings are verified.
 
 ### Evidence
