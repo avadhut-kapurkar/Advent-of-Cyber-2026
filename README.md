@@ -1061,12 +1061,14 @@ The SQ2 evidence image is stored in the repository as `SQ2 Box Office.png`. The 
 ---
 
 
-### SQ3–SQ10 — Side Quest Evidence
+### SQ1–SQ10 — Side Quest Evidence
 
 The following Side Quest screenshots have been uploaded to this repository. They are documented separately from the regular Advent of Cyber daily rooms.
 
 | Side Quest | Challenge | Evidence |
 |---|---|---|
+| SQ1 | The Unwinnable Game | [View screenshot](SQ1%20The%20Unwinnable%20Game.png) |
+| SQ2 | Box Office | [View screenshot](SQ2%20Box%20Office.png) |
 | SQ3 | Doctor's Orders | [View screenshot](SQ3%20Doctors%20Orders.png) |
 | SQ4 | Hand-Me-Down | [View screenshot](SQ4%20Hand-Me-Down.png) |
 | SQ5 | Silent Night | [View screenshot](SQ5%20Silent%20Night.png) |
@@ -1077,6 +1079,10 @@ The following Side Quest screenshots have been uploaded to this repository. They
 | SQ10 | The Scaling of Mt. Ransummit | [View screenshot](SQ10%20The%20Scaling%20of%20Mt.%20Ransummit.png) |
 
 #### Side Quest screenshots
+
+![SQ1 — The Unwinnable Game](SQ1%20The%20Unwinnable%20Game.png)
+
+![SQ2 — Box Office](SQ2%20Box%20Office.png)
 
 ![SQ3 — Doctor's Orders](SQ3%20Doctors%20Orders.png)
 
