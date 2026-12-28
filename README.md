@@ -1060,6 +1060,41 @@ The SQ2 evidence image is stored in the repository as `SQ2 Box Office.png`. The 
 
 ---
 
+
+### SQ3–SQ10 — Side Quest Evidence
+
+The following Side Quest screenshots have been uploaded to this repository. They are documented separately from the regular Advent of Cyber daily rooms.
+
+| Side Quest | Challenge | Evidence |
+|---|---|---|
+| SQ3 | Doctor's Orders | [View screenshot](SQ3%20Doctors%20Orders.png) |
+| SQ4 | Hand-Me-Down | [View screenshot](SQ4%20Hand-Me-Down.png) |
+| SQ5 | Silent Night | [View screenshot](SQ5%20Silent%20Night.png) |
+| SQ6 | The Matryoshka | [View screenshot](SQ6%20The%20Matryoshka.png) |
+| SQ7 | Peak 404 — Summit Not Found | [View screenshot](SQ7%20Peak%20404%20-%20Summit%20Not%20Found.png) |
+| SQ8 | The Stream | [View screenshot](SQ8%20The%20Stream.png) |
+| SQ9 | Dashing Through the CAN-mas | [View screenshot](SQ9%20Dashing%20Through%20the%20CAN-mas.png) |
+| SQ10 | The Scaling of Mt. Ransummit | [View screenshot](SQ10%20The%20Scaling%20of%20Mt.%20Ransummit.png) |
+
+#### Side Quest screenshots
+
+![SQ3 — Doctor's Orders](SQ3%20Doctors%20Orders.png)
+
+![SQ4 — Hand-Me-Down](SQ4%20Hand-Me-Down.png)
+
+![SQ5 — Silent Night](SQ5%20Silent%20Night.png)
+
+![SQ6 — The Matryoshka](SQ6%20The%20Matryoshka.png)
+
+![SQ7 — Peak 404 — Summit Not Found](SQ7%20Peak%20404%20-%20Summit%20Not%20Found.png)
+
+![SQ8 — The Stream](SQ8%20The%20Stream.png)
+
+![SQ9 — Dashing Through the CAN-mas](SQ9%20Dashing%20Through%20the%20CAN-mas.png)
+
+![SQ10 — The Scaling of Mt. Ransummit](SQ10%20The%20Scaling%20of%20Mt.%20Ransummit.png)
+
+
 ## Repository structure
 
 ```text
